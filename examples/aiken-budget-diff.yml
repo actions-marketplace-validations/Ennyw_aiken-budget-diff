@@ -4,6 +4,10 @@ name: Aiken budget diff
 on:
   pull_request:
 
+concurrency: # a new push replaces the run before it
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
   pull-requests: write # to post the comment
@@ -13,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: Ennyw/aiken-budget-diff@v0.2.0
+      - uses: Ennyw/aiken-budget-diff@v0.3.0
         with:
           # Optional: fail if any test's mem or CPU grows by more than 5%.
           fail-threshold: 5
